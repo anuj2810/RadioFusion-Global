@@ -33,7 +33,7 @@ export default function Contact() {
   return (
     <main className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-neutral-950">
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-neutral-950">
         <Image
           src="/assets/images/contact/banner.webp"
           alt="Contact Us"

@@ -27,7 +27,7 @@ export default function Courses() {
   return (
     <main className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[70vh] md:h-[80vh] overflow-hidden">
+      <section className="relative min-h-[90vh] h-[70vh] md:h-[80vh] overflow-hidden">
         <Image
           src="/assets/images/course/banner.webp"
           alt="Our Courses"
@@ -53,14 +53,6 @@ export default function Courses() {
       {/* Coming Soon Section */}
       <section className="py-20 md:py-32 bg-gradient-to-b from-primary-50 via-white to-primary-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="relative h-72 md:h-[28rem] mb-16 rounded-2xl overflow-hidden shadow-2xl">
-            <Image
-              src="/assets/images/course/banner1.webp"
-              alt="Empowering future"
-              fill
-              className="object-cover"
-            />
-          </div>
           <h2 className="text-4xl md:text-5xl font-bold text-primary-950 mb-7 tracking-tight">
             Exciting Courses Coming Soon!
           </h2>
@@ -96,7 +88,7 @@ export default function Courses() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full bg-gradient-to-r from-primary-600 to-accent-600 text-white px-8 py-5 rounded-lg text-lg font-bold hover:shadow-xl transition-all duration-300 hover:scale-[1.02] disabled:opacity-50"
+                className="w-full bg-gradient-to-r bg-black from-primary-600 to-accent-600 text-white px-8 py-5 rounded-lg text-lg font-bold hover:shadow-xl transition-all duration-300 hover:scale-[1.02] disabled:opacity-50"
               >
                 {status === "loading" ? "Subscribing..." : "Notify Me"}
               </button>

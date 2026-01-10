@@ -18,7 +18,7 @@ export default function About() {
   return (
     <main className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center overflow-hidden">
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
         <Image
           src="/assets/images/about/banner.webp"
           alt="About RadioFusion Global"
