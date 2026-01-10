@@ -30,7 +30,7 @@ export default function Nav() {
         <Link href="/" className="flex items-center space-x-3 group">
           <div className="relative">
             <Image 
-              src="/assets/images/logo.webp" 
+              src="/logo.webp" 
               alt="RadioFusion Global Logo" 
               width={48}
               height={48}
