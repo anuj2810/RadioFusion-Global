@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
 const serviceData = {
@@ -102,56 +103,85 @@ export default async function ServiceDetail({ params }) {
     notFound();
   }
 
+  const heroImages = {
+    telecom: '/assets/images/services/telecom.webp',
+    automation: '/assets/images/services/automation.webp',
+    education: '/assets/images/services/course.webp',
+  };
+
+  const heroImage = heroImages[resolvedParams.serviceId];
+
   return (
     <main className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-20 md:py-28 bg-gradient-to-br from-primary-900 via-primary-800 to-secondary-900 overflow-hidden">
-        {/* Decorative Elements */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary-600/20 via-transparent to-transparent"></div>
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-secondary-800/30 to-transparent"></div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 md:py-20 bg-neutral-50 border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           {/* Breadcrumb */}
-          <div className="mb-8">
-            <div className="flex items-center gap-2 text-sm text-white/70">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+          <div className="mb-6">
+            <div className="flex items-center gap-2 text-sm text-primary-600">
+              <Link href="/" className="hover:text-primary-900 transition-colors">Home</Link>
               <span>/</span>
-              <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+              <Link href="/services" className="hover:text-primary-900 transition-colors">Services</Link>
               <span>/</span>
-              <span className="text-white font-medium">{service.name}</span>
+              <span className="text-primary-900 font-medium">{service.name}</span>
             </div>
           </div>
 
-          <div className="max-w-4xl">
-            {/* Icon Badge */}
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 mb-8">
-              <span className="text-5xl">{service.icon}</span>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center">
+            <div className="space-y-4">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-neutral-200 text-[11px] font-medium tracking-[0.18em] uppercase text-primary-700">
+                Service Overview
+              </span>
+
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-100 text-2xl">
+                  <span>{service.icon}</span>
+                </div>
+                <span className="text-xs font-medium text-primary-600 tracking-[0.2em] uppercase">
+                  RadioFusion Global
+                </span>
+              </div>
+
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-secondary-900 leading-tight">
+                {service.name}
+              </h1>
+              <p className="text-lg md:text-xl text-secondary-800 font-medium leading-snug">
+                {service.tagline}
+              </p>
+              <p className="text-base md:text-lg text-secondary-700 leading-relaxed max-w-3xl">
+                {service.description}
+              </p>
             </div>
-            
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-              {service.name}
-            </h1>
-            <p className="text-2xl md:text-3xl text-white/95 mb-8 font-medium leading-snug">
-              {service.tagline}
-            </p>
-            <p className="text-lg md:text-xl text-white/85 leading-relaxed max-w-3xl">
-              {service.description}
-            </p>
+
+            {heroImage && (
+              <div className="relative h-64 md:h-80 rounded-2xl border border-neutral-200 shadow-sm overflow-hidden bg-white">
+                <div className={`absolute inset-0 bg-linear-to-br ${service.accentColor} opacity-10`} />
+                <div className="relative h-full w-full">
+                  <Image
+                    src={heroImage}
+                    alt={service.name}
+                    fill
+                    className="object-contain p-6"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Statistics Section */}
       <section className="py-12 bg-white border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {service.stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br ${service.accentColor} mb-4`}>
-                  <span className="text-2xl font-bold text-white">{stat.value}</span>
+                <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg bg-linear-to-br ${service.accentColor} mb-3`}>
+                  <span className="text-sm font-semibold text-white">{stat.value}</span>
                 </div>
-                <p className="text-4xl font-bold text-secondary-900 mb-2">{stat.value}</p>
-                <p className="text-base text-secondary-600 font-medium">{stat.label}</p>
+                <p className="text-2xl md:text-3xl font-semibold text-secondary-900 mb-1">{stat.value}</p>
+                <p className="text-sm text-secondary-600 font-medium">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -159,16 +189,16 @@ export default async function ServiceDetail({ params }) {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-neutral-50 via-white to-primary-50/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center justify-center px-4 py-2 bg-primary-100 rounded-full mb-4">
-              <span className="text-sm font-semibold text-primary-700">WHAT WE OFFER</span>
+      <section className="py-20 md:py-24 bg-neutral-50">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="text-center mb-12 md:mb-16">
+            <div className="inline-flex items-center justify-center px-4 py-2 bg-white rounded-full mb-3 border border-primary-100">
+              <span className="text-xs font-medium text-primary-700 tracking-[0.2em]">WHAT WE OFFER</span>
             </div>
-            <h2 className="text-3xl md:text-5xl font-bold text-secondary-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-secondary-900 mb-3">
               Key Features & Benefits
             </h2>
-            <p className="text-lg text-secondary-600 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-secondary-600 max-w-2xl mx-auto">
               Comprehensive solutions designed to drive your success
             </p>
           </div>
@@ -177,22 +207,22 @@ export default async function ServiceDetail({ params }) {
             {service.features.map((feature, index) => (
               <div 
                 key={index} 
-                className="group relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl border-2 border-transparent hover:border-primary-300 transition-all duration-300"
+                className="group relative bg-white rounded-2xl p-7 shadow-sm hover:shadow-md border border-neutral-200 hover:border-primary-300 transition-colors duration-200"
               >
                 {/* Number Badge */}
-                <div className={`absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-br ${service.accentColor} rounded-xl flex items-center justify-center shadow-lg`}>
-                  <span className="text-xl font-bold text-white">{index + 1}</span>
+                <div className={`absolute -top-3 -left-3 w-9 h-9 bg-linear-to-br ${service.accentColor} rounded-lg flex items-center justify-center shadow-md`}>
+                  <span className="text-sm font-semibold text-white">{index + 1}</span>
                 </div>
                 
                 <div className="pt-4">
-                  <h3 className="text-xl md:text-2xl font-bold text-secondary-900 mb-3 group-hover:text-primary-700 transition-colors">
+                  <h3 className="text-lg md:text-xl font-semibold text-secondary-900 mb-2 group-hover:text-primary-700 transition-colors">
                     {feature.title}
                   </h3>
-                  <p className="text-base text-secondary-700 leading-relaxed">{feature.description}</p>
+                  <p className="text-sm md:text-base text-secondary-700 leading-relaxed">{feature.description}</p>
                 </div>
                 
                 {/* Decorative corner */}
-                <div className={`absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl ${service.accentColor} opacity-5 rounded-tl-[100px] transition-opacity group-hover:opacity-10`}></div>
+                <div className={`absolute bottom-0 right-0 w-20 h-20 bg-linear-to-tl ${service.accentColor} opacity-5 rounded-tl-[80px]`}></div>
               </div>
             ))}
           </div>
@@ -200,62 +230,62 @@ export default async function ServiceDetail({ params }) {
       </section>
 
       {/* Case Study Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center px-4 py-2 bg-green-100 rounded-full mb-4">
-              <span className="text-sm font-semibold text-green-700">✓ PROVEN RESULTS</span>
+      <section className="py-20 md:py-24 bg-white">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="text-center mb-10 md:mb-12">
+            <div className="inline-flex items-center justify-center px-4 py-2 bg-green-50 rounded-full mb-3 border border-green-200">
+              <span className="text-xs font-medium text-green-700 tracking-[0.2em]">✓ PROVEN RESULTS</span>
             </div>
-            <h2 className="text-3xl md:text-5xl font-bold text-secondary-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-secondary-900 mb-3">
               Success Story
             </h2>
-            <p className="text-lg text-secondary-600 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-secondary-600 max-w-2xl mx-auto">
               Real-world impact delivered for our clients
             </p>
           </div>
           
-          <div className={`relative bg-gradient-to-br ${service.accentColor} rounded-3xl p-1`}>
-            <div className="bg-white rounded-3xl p-8 md:p-12">
+          <div className={`relative bg-linear-to-br ${service.accentColor} rounded-2xl p-px`}>
+            <div className="bg-white rounded-2xl p-8 md:p-10">
               {/* Quote Icon */}
-              <div className={`inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br ${service.accentColor} rounded-2xl mb-6`}>
+              <div className={`inline-flex items-center justify-center w-12 h-12 bg-linear-to-br ${service.accentColor} rounded-xl mb-5`}>
                 <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
                 </svg>
               </div>
               
-              <h3 className="text-2xl md:text-3xl font-bold text-secondary-900 mb-6">{service.caseStudy.title}</h3>
-              <p className="text-lg md:text-xl text-secondary-700 leading-relaxed">{service.caseStudy.description}</p>
+              <h3 className="text-xl md:text-2xl font-semibold text-secondary-900 mb-4">{service.caseStudy.title}</h3>
+              <p className="text-sm md:text-base text-secondary-700 leading-relaxed">{service.caseStudy.description}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-20 md:py-28 bg-gradient-to-br from-secondary-900 via-primary-900 to-primary-800 overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px'}}></div>
+      <section className="relative py-20 md:py-24 bg-primary-950 overflow-hidden">
+        <div className="absolute inset-0 opacity-10 pointer-events-none">
+          <div className="absolute top-0 left-0 w-56 h-56 border border-white/30 rounded-full"></div>
+          <div className="absolute bottom-0 right-0 w-72 h-72 border border-white/25 rounded-full"></div>
         </div>
         
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
           {/* Icon */}
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-sm rounded-2xl border-2 border-white/20 mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-white/10 rounded-xl border border-white/20 mb-6">
             <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
           </div>
           
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+          <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
             Ready to Get Started?
           </h2>
-          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
             Let's discuss how {service.name.toLowerCase()} can transform your business and drive measurable results
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center bg-white text-primary-900 px-10 py-5 rounded-xl text-lg font-bold hover:bg-primary-50 hover:shadow-2xl transition-all duration-300"
+              className="group inline-flex items-center justify-center bg-white text-primary-900 px-8 py-3 rounded-lg text-base font-medium hover:bg-primary-50 hover:shadow-md transition-colors duration-200"
             >
               <span>Schedule a Consultation</span>
               <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -264,7 +294,7 @@ export default async function ServiceDetail({ params }) {
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center border-2 border-white text-white px-10 py-5 rounded-xl text-lg font-bold hover:bg-white hover:text-primary-900 transition-all duration-300 hover:shadow-2xl"
+              className="inline-flex items-center justify-center border border-white/60 text-white px-8 py-3 rounded-lg text-base font-medium hover:bg-white hover:text-primary-900 transition-colors duration-200"
             >
               Explore Other Services
             </Link>
