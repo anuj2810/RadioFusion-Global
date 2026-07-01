@@ -77,7 +77,7 @@ export default function Home() {
               </div>
             </div>
             <div className="order-1 lg:order-2 relative">
-              <div className="relative h-80 lg:h-125 rounded-xl overflow-hidden shadow-lg">
+              <div className="relative h-0 lg:h-125 rounded-xl overflow-hidden shadow-lg">
                 <Image
                   src="/assets/images/home/about.webp"
                   alt="About us - team collaboration image"
